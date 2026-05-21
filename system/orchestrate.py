@@ -19,7 +19,7 @@ import yaml
 ROOT = Path(__file__).parent.parent
 STATE_FILE = ROOT / "system" / "state.yaml"
 ROADMAP_FILE = ROOT / "roadmap" / "roadmap.yaml"
-REPORTS_DIR = ROOT / "reports"
+REPORTS_DIR = ROOT / "shared" / "reports"
 REPORTS_DIR.mkdir(exist_ok=True)
 
 
@@ -140,7 +140,7 @@ ID: {roadmap_task['id']}
 
 ## 完成要求
 1. 将主要产出写入上述 outputs 路径
-2. 在 reports/log.md 追加一行摘要：`[{datetime.now().strftime('%Y-%m-%d')}] {roadmap_task['id']}: <一句话完成说明>`
+2. 在 shared/reports/log.md 追加一行摘要：`[{datetime.now().strftime('%Y-%m-%d')}] {roadmap_task['id']}: <一句话完成说明>`
 3. 完成后输出 DONE: {roadmap_task['id']}
 
 项目根目录: {ROOT}

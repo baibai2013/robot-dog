@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).parent.parent
 STATE_FILE  = ROOT / "system" / "state.yaml"
 ROADMAP_FILE = ROOT / "roadmap" / "roadmap.yaml"
-LOG_FILE    = ROOT / "reports" / "log.md"
+LOG_FILE    = ROOT / "shared" / "reports" / "log.md"
 
 # ── data ─────────────────────────────────────────────────────────────────────
 
