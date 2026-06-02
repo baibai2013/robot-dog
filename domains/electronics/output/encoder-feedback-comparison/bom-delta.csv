@@ -1,0 +1,13 @@
+id,category,subcategory,name,qty,unit_price_cny,total_cny,vendor,vendor_url,datasheet,notes
+encoder_as5048a,sensor,磁编码器,AMS AS5048A 14-bit SPI on-axis,8,18.00,144.00,AliExpress,https://www.aliexpress.com/item/AS5048A-module,https://ams.com/documents/20143/36005/AS5048_DS000298_4-00.pdf,髋+膝各 4,SPI Mode 1
+encoder_magnet_ndfeb,sensor,磁铁,NdFeB 直径6mm 厚2.5mm 径向充磁,8,3.00,24.00,AliExpress,https://www.aliexpress.com/item/ndfeb-6mm,N/A,与编码器芯片同轴 0.5-2mm
+ldo_3v3_enc,power,LDO,LM1117-3.3 SOT-223 200mA,1,1.50,1.50,LCSC,https://www.lcsc.com/product-detail/LM1117-3.3,https://www.ti.com/lit/ds/symlink/lm1117.pdf,编码器专用电源,与舵机分离
+cap_lpf_enc,passive,电容,100nF X7R 0603,16,0.05,0.80,LCSC,https://www.lcsc.com/product-detail/0603-100nF,N/A,每编码器旁路 2 颗
+cap_bulk_enc,passive,电容,10uF X5R 0805,8,0.20,1.60,LCSC,https://www.lcsc.com/product-detail/0805-10uF,N/A,每编码器 VCC 储能
+res_pullup_miso,passive,电阻,10k 0603,9,0.02,0.18,LCSC,N/A,N/A,1 颗 MISO + 8 颗 CS 默认拉高
+res_damping_spi,passive,电阻,33R 0603,2,0.02,0.04,LCSC,N/A,N/A,SCK/MOSI 串联阻尼
+conn_jst_sh_6p_pcb,connector,JST-SH 1.0mm 6P 母座 SMD,8,1.20,9.60,LCSC,https://www.lcsc.com/product-detail/JST-SH-6P,https://www.jst-mfg.com/product/pdf/eng/eSH.pdf,编码器接口
+conn_jst_sh_6p_cable,connector,JST-SH 1.0mm 6P 公头压线,8,0.80,6.40,LCSC,N/A,N/A,编码器侧
+cable_shield_5c,cable,屏蔽双绞 5 芯 28AWG,2,8.00,16.00,AliExpress,https://www.aliexpress.com/item/shielded-twisted-cable,N/A,共 ~3m,每腿 ~700mm
+encoder_pcb_breakout,sensor,AS5048A 焊接小板,8,3.00,24.00,AliExpress,https://www.aliexpress.com/item/as5048a-breakout,N/A,自制或购买,含磁铁座位
+TOTAL,,,,,,228.12,,,,整机增量
