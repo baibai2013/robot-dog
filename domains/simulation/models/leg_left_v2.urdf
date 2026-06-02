@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot name="leg_left_front_v2">
+
+  <!-- 生成自 build_leg_urdf.py;真值 = mechanical/specs/leg-geometry.yaml v2.1 -->
+  <!-- 坐标系:+X 前 / +Y 下 / +Z 右。link 帧腿坐标系对齐,沿 +Y 向下延伸。 -->
+
+  <link name="world"/>
+  <joint name="fixed_to_world" type="fixed">
+    <parent link="world"/>
+    <child link="hip_bracket"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="hip_bracket">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.0220"/>
+      <inertia ixx="2.383e-06" iyy="3.300e-06" izz="2.383e-06" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0300 0.0200 0.0300"/></geometry>
+      <material name="hip_bracket_mat"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0300 0.0200 0.0300"/></geometry>
+    </collision>
+  </link>
+
+  <link name="hip_abductor">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.012000" rpy="0 0 0"/>
+      <mass value="0.0360"/>
+      <inertia ixx="3.075e-06" iyy="3.075e-06" izz="2.400e-06" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.012000" rpy="0 0 0"/>
+      <geometry><box size="0.0200 0.0200 0.0250"/></geometry>
+      <material name="hip_abductor_mat"><color rgba="0.2 0.6 0.9 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.012000" rpy="0 0 0"/>
+      <geometry><box size="0.0200 0.0200 0.0250"/></geometry>
+    </collision>
+  </link>
+
+  <link name="femur">
+    <inertial>
+      <origin xyz="0.000000 0.040000 0.000000" rpy="0 0 0"/>
+      <mass value="0.0550"/>
+      <inertia ixx="3.082e-05" iyy="4.350e-06" izz="3.220e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.040000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0250 0.0800 0.0180"/></geometry>
+      <material name="femur_mat"><color rgba="0.9 0.5 0.2 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.040000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0250 0.0800 0.0180"/></geometry>
+    </collision>
+  </link>
+
+  <link name="tibia">
+    <inertial>
+      <origin xyz="0.000000 0.035000 0.000000" rpy="0 0 0"/>
+      <mass value="0.0370"/>
+      <inertia ixx="1.580e-05" iyy="1.927e-06" izz="1.634e-05" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.035000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0200 0.0700 0.0150"/></geometry>
+      <material name="tibia_mat"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.035000 0.000000" rpy="0 0 0"/>
+      <geometry><box size="0.0200 0.0700 0.0150"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="hip_abduction" type="revolute">
+    <parent link="hip_bracket"/>
+    <child link="hip_abductor"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.34907" upper="0.34907" effort="3.0" velocity="20.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <joint name="hip_pitch" type="revolute">
+    <parent link="hip_abductor"/>
+    <child link="femur"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.52360" upper="0.52360" effort="3.0" velocity="20.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+  <joint name="knee" type="revolute">
+    <parent link="femur"/>
+    <child link="tibia"/>
+    <origin xyz="0.000000 0.080000 0.000000" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.08727" upper="1.53589" effort="3.0" velocity="20.0"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+
+</robot>

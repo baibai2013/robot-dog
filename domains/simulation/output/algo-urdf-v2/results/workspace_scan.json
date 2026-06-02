@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "name": "zero_pose_foot",
+      "pass": true,
+      "detail": "foot@zero=(-0.000,150.000,0.000) 期望 (0,150,0)"
+    },
+    {
+      "name": "hip_pitch_sign",
+      "pass": true,
+      "detail": "pitch+10° x=-26.05 < -0.00(应向后)"
+    },
+    {
+      "name": "knee_sign",
+      "pass": true,
+      "detail": "knee+30° x=-35.00 < -0.00(应向后折叠)"
+    },
+    {
+      "name": "hip_abduction_sign",
+      "pass": true,
+      "detail": "abd+15° z=38.82 > 0.00(应向外 +Z)"
+    }
+  ],
+  "workspace": {
+    "bbox_mm_real": {
+      "x_min": -110.0,
+      "x_max": 69.58,
+      "y_min": 36.42,
+      "y_max": 149.86,
+      "z_min": -51.21,
+      "z_max": 51.21,
+      "y_lift_min": 140.7
+    },
+    "typical_stand_xy_mm": [
+      -6.1,
+      149.73
+    ]
+  },
+  "spec_bbox_mismatches": [
+    {
+      "field": "x_min",
+      "spec_prefilter": -75,
+      "urdf_scan": -110.0,
+      "delta": -35.0
+    },
+    {
+      "field": "x_max",
+      "spec_prefilter": 130,
+      "urdf_scan": 69.58,
+      "delta": -60.4
+    },
+    {
+      "field": "y_min",
+      "spec_prefilter": 55,
+      "urdf_scan": 36.42,
+      "delta": -18.6
+    }
+  ],
+  "all_checks_pass": true
+}
