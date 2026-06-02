@@ -1,0 +1,82 @@
+{
+  "verdict": "WARN",
+  "mode": "ai_vision",
+  "report": {
+    "avg_score": 60.0,
+    "verdict": "WARN",
+    "n_views": 2,
+    "n_issues": 3,
+    "per_view": [
+      {
+        "view": "ISO",
+        "score": 58,
+        "match": "fair",
+        "topology_correct": true,
+        "note": "Topology shows 4 chained links with 3 revolute joints, but femur/tibia are too short and the foot pad interface is not evident, lowering proportion credibility.",
+        "model_image": "screenshots/leg_v2_iso.png",
+        "ref_image": "references/iso_mini_cheetah.jpg"
+      },
+      {
+        "view": "FRONT",
+        "score": 62,
+        "match": "fair",
+        "topology_correct": true,
+        "note": "Four-link, three-joint chain is credible but the tibia/foot end and clear knee angle are underrepresented compared to the reference.",
+        "model_image": "screenshots/leg_v2_front.png",
+        "ref_image": "references/front_unitree_a1.jpg"
+      }
+    ],
+    "issues": [
+      {
+        "view": "ISO",
+        "kind": "proportion",
+        "detail": "femur appears too short and stubby relative to expected ~80mm; it does not clearly read as the longest link"
+      },
+      {
+        "view": "ISO",
+        "kind": "proportion",
+        "detail": "tibia segment looks short and thick, not slender (~71mm) as expected"
+      },
+      {
+        "view": "ISO",
+        "kind": "proportion",
+        "detail": "hip section (gray bracket + orange abductor) is bulky relative to overall leg length, making overall total length appear under ~175mm"
+      }
+    ],
+    "suggestions": [
+      {
+        "view": "ISO",
+        "suggestion": "lengthen femur to ~80mm so it is unambiguously the longest link"
+      },
+      {
+        "view": "ISO",
+        "suggestion": "slim down and lengthen tibia, and add the ⌀14 foot pad boss at its distal end"
+      },
+      {
+        "view": "ISO",
+        "suggestion": "increase angular offset at the knee so tibia is more clearly angled relative to femur"
+      }
+    ]
+  },
+  "diagnoses": [],
+  "auto_fixable": null,
+  "honest_notes": [
+    "ai_vision 模式只评分了 ISO + FRONT 两个有参考图的视角,其余 BACK/LEFT/RIGHT/TOP/BOTTOM 仅出图未评分(没有对应参考图)。",
+    "参考图 mini_cheetah_leg.jpg / unitree_a1_leg.jpg 是 ai-media-gen 生成的概念图,不是真机照片,作风格锚,不是像素级 ground truth。",
+    "comparison_mode_priority 走 ai_vision(沙箱 ANTHROPIC_API_KEY 可用),失败回退到 manual。",
+    "评分只看几何/比例/拓扑,不看颜色/材质/光照(prompt 已显式声明)。"
+  ],
+  "captured_views": [
+    "BACK",
+    "BOTTOM",
+    "FRONT",
+    "ISO",
+    "LEFT",
+    "RIGHT",
+    "TOP"
+  ],
+  "screenshots_dir": "./screenshots",
+  "references_dir": "./references",
+  "contract": "./contract.yaml",
+  "target_step": "domains/mechanical/output/LF-MECH-asm-preview/leg_v2_assembly.step"
+}

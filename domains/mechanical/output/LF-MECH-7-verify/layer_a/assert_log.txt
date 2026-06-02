@@ -1,0 +1,10 @@
+# LF-MECH-7 Layer A 三层验证 — assert_log.txt
+运行: verify_layer_a.py
+---
+[PASS] hip_bracket_left_v2: bbox=(36.0000001, 25.0000002, 30.0) vol=5098mm³ mass=6.5g material=PETG
+[PASS] hip_abductor_left_v2: bbox=(25.0, 25.0, 47.0) vol=9530mm³ mass=26.8g material=7075-T6
+[PASS] femur_left_v2: bbox=(24.0, 88.0, 28.0) vol=19173mm³ mass=53.9g material=7075-T6
+[PASS] tibia_left_v2: bbox=(14.000000000000002, 73.0, 20.0) vol=13477mm³ mass=37.9g material=7075-T6
+[PASS] leg_v2_assembly: bbox=(87.71985457625735, 135.06217792650418, 58.0) vol=47277mm³ mass=118.2g material=MIXED
+---
+PASS: 5 / FAIL: 0 / SKIP: 0

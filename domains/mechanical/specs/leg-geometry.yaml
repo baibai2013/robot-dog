@@ -1,0 +1,479 @@
+# 单腿几何参数 spec — 左前腿 v2(3-DOF,7075-T6 CNC + AS5047P 反馈)
+#
+# 下游消费方:
+#   - firmware  → 生成 IK/FK 常量表(替换 domains/firmware/algo/ik_2dof.py → ik_3dof.py)
+#   - simulation → URDF / PyBullet 模型 link 长度、joint limit、惯量 baseline
+#   - integration → 装配检查、可达性验证、cross-domain contract lint
+#   - hardware  → AS5047P 磁铁压入孔位置/同轴度引用本 spec
+#
+# 任何下游不一致以本文件为准。
+#
+# 坐标系约定(腿局部):
+#   - 原点: 髋关节 pitch+abduction 共用旋转中心(hip pivot center)
+#   - +X  : 机器狗前进方向 (forward)
+#   - +Y  : 重力方向 (down)
+#   - +Z  : 右侧 (lateral right) — 由右手系导出
+#   - 矢状面 sagittal plane = XY 平面(hip_pitch + knee 在此平面内运动)
+#   - 冠状面 coronal  plane = YZ 平面(hip_abduction 在此平面内开合)
+#   - 长度单位 mm,角度单位 deg,质量单位 g
+
+schema_version: "2.0"
+spec_id: "leg-geometry"
+spec_version: "v2.1"
+spec_date: "2026-05-26"
+owner: "mechanical (Dave)"
+applies_to: "leg_left_front"   # v2 单腿原型;整机靠镜像/旋转复用本 spec
+status: "frozen"               # v2.0 冻结日 2026-05-26;后续改动走 ECO
+
+dof_per_leg: 3                 # v2 = hip_abduction + hip_pitch + knee
+dof_breakdown:
+  - hip_abduction              # 绕 +X(前进方向),冠状面开合
+  - hip_pitch                  # 绕 +Z(侧向),矢状面前后摆
+  - knee                       # 绕 +Z(与 hip_pitch 同轴向)
+
+units:
+  length: mm
+  angle: deg
+  mass: g
+
+# ───────────────────────────────────────────────
+# 1. 连杆 (links)
+# ───────────────────────────────────────────────
+links:
+  hip_bracket:
+    role: "anchor"               # 固定到底盘,不参与运动(承载 abduction 电机定子)
+    length_mm: 0                 # 旋转副就在 bracket 上,无臂长
+    mass_g: 22                   # v2 估值,加 abduction 旋转面后比 v1 PETG 18 g 略增
+    material: "PETG (v2 单腿原型仍打样)"   # 计划 v3 整机阶段再上 7075
+    com_offset_mm: [0, 0, 0]
+    cad_part: "domains/mechanical/parts/hip_bracket_left_v2.step"
+    cad_part_v1: "domains/mechanical/parts/hip_bracket_left.step"   # 历史参考
+
+  hip_abductor:
+    role: "abduction_arm"        # 新增:连接 abduction 旋转面 → hip_pitch 旋转面
+    length_mm: 25                # L0 = abduction 旋转中心到 pitch 旋转中心
+    mass_g: 36                   # build123d 计算 35.8 g(LF-MECH-2/3 实施日 2026-05-21)
+    mass_g_estimate_v0: 18       # 早期拍脑袋估值,作废
+    material: "7075-T6 CNC"
+    com_offset_mm: [0, 0, 12]    # 沿 +Z 方向(向外侧)
+    cad_part: "domains/mechanical/parts/hip_abductor_left_v2.step"  # LF-MECH-2/3 一同出
+    notes: |
+      v2 新增。abduction 关节绕 +X 旋转,abductor 臂在 YZ 平面摆动。
+      臂长 25 mm 是为留 AS5047P 磁铁压入孔(⌀6 H7,深 2.5 mm)+ 与 hip_pitch
+      电机外壳的 5 mm 干涉余量。臂长不进入 IK 主链,但贡献 abductor 自身
+      惯量(simulation 需消费 mass + com)。
+
+  femur:
+    role: "thigh"                # 大腿连杆: hip_pivot → knee_pivot
+    length_mm: 80                # L1 = hip 旋转中心到 knee 旋转中心
+    mass_g_by_wall:              # build123d 计算值(LF-MECH-2/3 实施日 2026-05-21)
+      wall_2mm: 44               # 实际 43.8 g(box 25×18 + 3 lighten holes ⌀12)
+      wall_3mm: 55               # 实际 54.8 g
+      wall_4mm: 65               # 实际 65.1 g
+    mass_g_by_wall_estimate_v0:  # 早期拍脑袋估值,严重低估,作废
+      wall_2mm: 22
+      wall_3mm: 28
+      wall_4mm: 35
+    mass_g: 55                   # 默认值 = wall_3mm,v2 baseline(超 v1 PETG 42 g)
+    material: "7075-T6 CNC"      # DEC-04 已锁
+    com_offset_mm: [40, 0, 0]    # 沿连杆中线
+    cad_part: "domains/mechanical/parts/femur_left_v2.step"
+    cad_part_variants:           # LF-MECH-2 出三梯度
+      wall_2mm: "domains/mechanical/parts/femur_left_v2_w2.step"
+      wall_3mm: "domains/mechanical/parts/femur_left_v2_w3.step"
+      wall_4mm: "domains/mechanical/parts/femur_left_v2_w4.step"
+    cad_part_v1: "domains/mechanical/parts/femur_left.step"
+
+  tibia:
+    role: "shank"                # 小腿连杆: knee_pivot → foot_tip
+    length_mm: 70                # L2 = knee 旋转中心到足端橡胶垫接触点
+    mass_g_by_wall:              # build123d 计算值(LF-MECH-2/3 实施日 2026-05-21)
+      wall_2mm: 29               # 实际 28.9 g(box 20×15 + 2 lighten holes ⌀10)
+      wall_3mm: 37               # 实际 36.6 g
+      wall_4mm: 43               # 实际 43.4 g
+    mass_g_by_wall_estimate_v0:
+      wall_2mm: 14
+      wall_3mm: 18
+      wall_4mm: 24
+    mass_g: 37                   # 默认值 = wall_3mm
+    material: "7075-T6 CNC"      # DEC-04 已锁,放弃 v2 阶段引入 CF
+    com_offset_mm: [35, 0, 0]
+    cad_part: "domains/mechanical/parts/tibia_left_v2.step"
+    cad_part_variants:
+      wall_2mm: "domains/mechanical/parts/tibia_left_v2_w2.step"
+      wall_3mm: "domains/mechanical/parts/tibia_left_v2_w3.step"
+      wall_4mm: "domains/mechanical/parts/tibia_left_v2_w4.step"
+    cad_part_v1: "domains/mechanical/parts/tibia_left.step"
+
+# 总单腿活动质量 v2(build123d 计算,2026-05-21,abductor + femur + tibia,不含 bracket):
+#   wall_2mm: 36+44+29 = 109 g  ← 超 70g 目标 55%
+#   wall_3mm: 36+55+37 = 128 g  ← v2 baseline,超 70g 目标 83%
+#   wall_4mm: 36+65+43 = 144 g  ← 超 70g 目标 106%
+# 总单腿质量(含 bracket 17.8 g): wall_3mm 默认 146 g
+#
+# ⚠️ 早期拍脑袋估值(54/64/77 g)严重低估;真实 build123d 模型给出 PETG → 7075
+#    密度 2.2× 后必然超 v2 70 g 目标。SF_yield 当前 240-490× 严重过剩,可二轮减重:
+#    截面 femur 25×18 → 18×14 / tibia 20×15 → 14×11(预计 -40% 质量),
+#    SF_yield 仍可保 50× 以上。Dave 已发飞书告知 PM,等 PM 决策是否启动二轮减重
+#    OR 接受 wall_2mm @ 109 g 作 v2 单腿原型(仍能跑通台架)。
+# vs v1.0 88 g,**v2 wall_3mm 重了 65%**(因 PETG → 7075 密度,不是设计倒退)
+
+# ───────────────────────────────────────────────
+# 2. 关节 (joints)
+# ───────────────────────────────────────────────
+# 三关节物理模块:joint_module_v4(stator/rotor 拆分 + AS5047P 磁铁座 + M3 接口)
+# 详见 domains/mechanical/output/LF-MECH-joint-v4/joint_module_v4.json
+# 升级自 qdd_module_v3(单实体 placeholder)
+joint_module_cad:
+  shared_module: "joint_module_v4"
+  shared_step: "domains/mechanical/parts/joint_module_v4.step"
+  stator_step: "domains/mechanical/parts/joint_module_v4_stator.step"
+  rotor_step:  "domains/mechanical/parts/joint_module_v4_rotor.step"
+  envelope:    "Φ45 × 44 mm"
+  stator_to_parent: "4× M3 径向攻丝(harmonic 外壳一圈,Φ45 BCD,depth 6mm)"
+  rotor_to_child:   "4× M3 通孔(法兰顶面,Φ28 BCD)"
+  magnet_seat:      "rotor 轴尾端面 ⌀6 H7 × 2.5mm,与 stator encoder PCB 正对"
+
+joints:
+  hip_abduction:
+    type: "revolute"
+    parent_link: "hip_bracket"
+    child_link: "hip_abductor"
+    cad_module: "joint_module_v4"
+    axis: [1, 0, 0]              # 绕 +X(前进方向)旋转 → abductor 臂在 YZ 冠状面开合
+    pivot_xyz_mm: [0, 0, 0]      # 与 hip_pitch 共原点(球关节式串联)
+    actuator: "bldc_hip_abd"     # BLDC FOC,具体型号 hardware (LF-HW-3) 出
+    transmission: "direct"        # FOC 直驱,无减速器(扭矩需求估值在 sim 后回填)
+    backlash_deg: 0.1             # FOC 直驱,无齿隙;此值给 IK 容差预留
+    zero_position:
+      motor_deg: 0
+      femur_orientation: "femur 在矢状面内(YZ 平面内 Z 分量 = 0)"
+      description: |
+        motor 0°   → abductor 臂沿 +Z(femur 指向腿坐标系正前矢状面),中位
+        motor +20° → abductor 臂向腿外侧倾(+Z 方向,远离躯干)
+        motor -20° → abductor 臂向腿内侧倾(-Z 方向,靠近躯干)
+    angle_sign_convention: "motor deg 增加 → 腿向外侧侧展(+Z),足端 z 增大"
+    feedback:
+      sensor: "AS5047P"           # DEC-02
+      magnet_seat: "abductor 臂根部 ⌀6 H7 压入孔,深 2.5 mm,与轴同轴度 ≤0.25 mm"
+
+  hip_pitch:
+    type: "revolute"
+    parent_link: "hip_abductor"   # v2 串联在 abduction 之后
+    child_link: "femur"
+    cad_module: "joint_module_v4"
+    axis: [0, 0, 1]              # 绕 +Z(侧向)旋转 → femur 在 XY 矢状面摆动
+    pivot_xyz_mm: [0, 0, 0]      # 与 abduction 共原点(球关节式)
+    actuator: "bldc_hip_pitch"    # 替换 v1 mg996r_hip;DEC-01 改 BLDC FOC
+    transmission: "direct"
+    backlash_deg: 0.1             # FOC 直驱,无齿隙
+    zero_position:
+      motor_deg: 0                # v2 改电机角度系(舍弃 v1 舵机 90° 中位)
+      femur_orientation: "femur 沿 +Y(竖直向下,站立中位)"
+      description: |
+        motor 0°   → femur 沿 +Y(竖直向下,站立中位)
+        motor +30° → femur 偏后 30°(向 -X 摆,准备落地)
+        motor -30° → femur 偏前 30°(向 +X 摆,腾空收腿)
+    angle_sign_convention: "motor deg 增加 → femur 末端在矢状面内向后摆(x 减小)"
+    feedback:
+      sensor: "AS5047P"
+      magnet_seat: "femur 根部 ⌀6 H7 压入孔,深 2.5 mm,与轴同轴度 ≤0.25 mm"
+    legacy_v1:
+      v1_actuator: "mg996r_hip"   # 历史参考
+      v1_zero: "舵机 90° = femur 沿 +Y(中位)"
+      v1_clamp: [60, 120]         # v1 舵机角系
+
+  knee:
+    type: "revolute"
+    parent_link: "femur"
+    child_link: "tibia"
+    cad_module: "joint_module_v4"
+    axis: [0, 0, 1]              # 与 hip_pitch 同轴向
+    pivot_xyz_mm: [80, 0, 0]     # 在 femur 末端,沿 femur 长度方向
+    actuator: "bldc_knee"         # 替换 v1 mg996r_knee
+    transmission: "direct"
+    backlash_deg: 0.1
+    zero_position:
+      motor_deg: 0
+      tibia_orientation: "tibia 与 femur 共线(完全伸直 = 几何奇异点)"
+      description: |
+        motor 0°  → tibia 与 femur 共线,膝盖打直(几何奇异点)
+        motor 90° → tibia 与 femur 成直角,向后折叠
+    angle_sign_convention: "motor deg 增加 → tibia 相对 femur 向 -X 反侧折叠(膝盖向前突)"
+    feedback:
+      sensor: "AS5047P"
+      magnet_seat: "tibia 根部 ⌀6 H7 压入孔,深 2.5 mm,与轴同轴度 ≤0.25 mm"
+    legacy_v1:
+      v1_actuator: "mg996r_knee"
+      v1_clamp: [0, 90]
+
+# ───────────────────────────────────────────────
+# 3. 关节角度 clamp(含 5° 安全余量)
+# ───────────────────────────────────────────────
+# 命名:
+#   mechanical_limit_deg : 物理硬限位(舵机/外壳/线缆干涉真正起作用的角度)
+#   clamp_deg            : 软件强制限位,从硬限位向内收 ≥ 5° 安全余量
+#                          下游固件 / 算法直接使用 clamp_deg
+joint_clamps:
+  hip_abduction:                   # v2 新增
+    mechanical_limit_deg: [-25, 25]
+    clamp_deg:            [-20, 20]
+    safety_margin_deg:    5
+    rationale: |
+      中位 0°,±20° 工作幅度。
+      硬限位 ±25°:再大 abductor 臂会撞 hip_bracket 边沿(已在 hip_bracket_v2 出图阶段验证)。
+      软限位 ±20°:留 5° 给定位误差 + 装配公差(与 hip_pitch / knee 一致约定)。
+      此值是 Dave 给 PM 的建议值(对应 plan-leg-lf-v2.md 中 ±20° 估值);
+      若 algorithm/simulation 通过工作空间分析认为不够,5/26 冻结前可扩到 ±30°
+      (机械层硬限位放到 ±35°,不需要重做 hip_bracket)。
+    rationale_extra: |
+      v2 单腿原型主要验证 3-DOF IK + AS5047P + 7075,横向迈步留 v3 整机。
+      对标 Mini Cheetah ±45° / A1 ±60° 是整机侧向迈步幅度,与 v2 单腿原型不同。
+
+  hip_pitch:                       # v1 名 hip,v2 改名 hip_pitch 区分
+    mechanical_limit_deg_motor: [-35, 35]   # v2 电机角系
+    clamp_deg_motor:            [-30, 30]
+    safety_margin_deg:    5
+    rationale: |
+      中位 0°(femur 沿 +Y 竖直向下),±30° 工作幅度。
+      下限 -30° = femur 前摆极限,再前会撞 hip_bracket 前壁。
+      上限 +30° = femur 后摆极限,再后会撞 hip_bracket 后壁。
+      硬限位与 clamp 间留 5° 给定位误差 + 装配公差。
+    legacy_v1_servo_clamp_deg: [60, 120]   # v1 舵机角系,等价于 v2 motor [-30,+30]
+    notes: |
+      v2 改 BLDC 后角度系从舵机角(0~180,中位 90)改电机角(中位 0,±符号)。
+      firmware 替换 leg_pwm.c → leg_foc.c 时,把 60-120 → -30~+30 重映射。
+
+  knee:
+    mechanical_limit_deg: [0, 95]
+    clamp_deg:            [5, 88]
+    safety_margin_deg:    5
+    rationale: |
+      下限 0° 是几何奇异(femur+tibia 共线),clamp 收紧 5° 离开奇异点。
+      上限 95° 是 tibia 与 femur 内侧凸缘干涉的物理硬限,clamp 收紧 7° 含装配公差。
+      下游 IK 拿到 clamp_deg 后,工作空间在矢状面对应一个内/外圆截断的环域。
+    notes: |
+      knee 角系 v1/v2 一致(0° = 共线,90° = 直角折叠),无需重映射。
+      v1 firmware (domains/firmware/src/leg_pwm.c:21-24) 当前用 [0,90],贴着奇异点工作。
+      本 spec 收紧到 [5,88],v2 ik_3dof.py 直接使用本值。
+
+# ───────────────────────────────────────────────
+# 4. 工作空间 (reach envelope)
+# ───────────────────────────────────────────────
+workspace:
+  # 几何裸边界(忽略关节限位,只看连杆长度)
+  geometric_outer_radius_mm: 150       # L1 + L2 = 80 + 70(矢状面 IK 主链)
+  geometric_inner_radius_mm: 10        # |L1 - L2|
+
+  # 矢状面(XY)有效环域 — hip_pitch + knee 决定,与 v1 一致
+  effective_outer_radius_mm: 149.4     # knee=5° (knee_inner=175°)
+  effective_inner_radius_mm: 108.7     # knee=88° (knee_inner=92°)
+  # 注: effective_inner > geometric_inner,因 knee 不能折满 → 真正的可达内圆远大于 |L1-L2|
+
+  # 矢状面内的可达足端区域(v2 改电机角系)
+  reachable_region_xy:
+    description: "扫描 hip_pitch ∈ [-30,+30] × knee ∈ [5,88],步长 1° 的足端 (x,y) 凸包"
+    bbox_mm:
+      x_min: -75      # hip_pitch=+30°,knee=5°(近全伸直,向后)时足端最 -X
+      x_max:  130     # hip_pitch=-30°,knee=5°(近全伸直,向前)时足端最 +X
+      y_min:  55      # 任意姿态下足端 y 最小(最高离 hip)
+      y_max:  149     # hip_pitch=0°,knee=5°(竖直近全伸直)时足端最低
+    typical_stand_xy_mm: [0, 130]
+    typical_swing_top_xy_mm: [40, 80]
+    note: "精确可达点云由 simulation 域(LF-ALGO-2 URDF)扫描生成,本 bbox 仅作 IK 预筛"
+
+  # v2 新增:冠状面(YZ)abduction 摆幅
+  reachable_region_yz:
+    description: |
+      hip_abduction ∈ [-20°,+20°],绕 +X 旋转。
+      足端 z 偏移 = sin(abduction) × |foot_y|,以站立姿态 foot_y=130 mm 为例:
+        z 偏移 = 130 × sin(20°) ≈ ±44.5 mm
+      y 偏移 = (1 - cos(20°)) × 130 ≈ -8 mm(站立姿态足端轻微抬高)
+    bbox_mm_at_typical_stand:
+      z_min: -44.5
+      z_max:  44.5
+      y_lift_max: 8
+    note: |
+      abduction 不进矢状面 IK 主链:simulation 把它作为外层关节,
+      先做 abduction → 再做 pitch+knee 平面 IK。
+      hardware 走线槽必须容许 abduction 摆动 ±20° 范围,见 cable_routing.
+
+  # 奇异点提前截断
+  singularity_cutoff:
+    full_extension:
+      condition: "knee_inner_angle ≥ 175°  ⇔  knee_motor ≤ 5°"
+      reason: "雅可比退化 → 数值条件极差 → 小目标扰动产生大角速度"
+      action: "clamp_deg.knee 下限 = 5° 已截断"
+    full_fold:
+      condition: "knee_inner_angle ≤ 92°  ⇔  knee_motor ≥ 88°"
+      reason: "tibia 与 femur 凸缘物理干涉(几何硬限,非雅可比奇异)"
+      action: "clamp_deg.knee 上限 = 88° 已截断"
+    hip_pitch_endstop:
+      condition: "hip_pitch_motor ≤ -30° 或 ≥ +30°"
+      reason: "femur 撞 hip_bracket 前/后壁(几何干涉)"
+      action: "clamp_deg_motor.hip_pitch 已截断"
+    hip_abduction_endstop:                              # v2 新增
+      condition: "hip_abduction_motor ≤ -20° 或 ≥ +20°"
+      reason: "abductor 臂撞 hip_bracket 内/外侧壁(几何干涉)"
+      action: "clamp_deg.hip_abduction 已截断"
+
+# ───────────────────────────────────────────────
+# 5. 线缆走向约束 (cable routing)
+# ───────────────────────────────────────────────
+# 设计意图: 让线缆贴近关节旋转轴,避免在腿摆动时被反复拉伸/挤压。
+# 失效模式: 线缆在关节外侧绕大圆 → 摆动时被拉伸 → 焊点疲劳脱焊。
+cable_routing:
+  # v2 架构:body-side 12-in-1 driver(DEC-03)。所有动力线从躯干侧 FFC 引出,
+  # 不再有舵机独立 PWM 线;每腿有 2 条 FFC:
+  #   - Power FFC: 3× UVW 三相 = 9 线 + 屏蔽
+  #   - Signal FFC: 3× AS5047P SPI(共享 SCK/MOSI/MISO,3 路 CS) + 3.3V LDO + GND_ENC = 8 线
+  # 详见 electronics/specs/leg-ffc-interconnect.md (LF-HW-4)。
+
+  power_ffc:
+    from: "body-side 12-in-1 driver UVW 输出 × 3 关节"
+    to:   "abduction motor / pitch motor / knee motor 三相绕组"
+    pinout: "9 信号 + 1 屏蔽,Molex 0152671424 0.5mm 10P FFC"
+    path:
+      - "出底盘后,经 hip_bracket 顶部走线孔进入 abduction 旋转面"
+      - "在 abduction 旋转轴附近做服务环(直径 ≥ 25 mm,覆盖 ±20° 摆幅)"
+      - "abductor 臂内侧走线槽 → 进入 hip_pitch 旋转面"
+      - "在 hip_pitch 旋转轴附近做第二个服务环(Ø ≥ 25 mm,覆盖 ±30° 摆幅)"
+      - "femur 内侧预留 4 mm 宽 × 6 mm 深走线槽 → 到 knee 旋转面"
+      - "在 knee 旋转轴附近做第三个服务环(Ø ≥ 20 mm,覆盖 [5,88]° 摆幅)"
+    forbidden_zones:
+      - "abductor 臂外缘(摆动外侧)"
+      - "femur 前缘(摆动外侧)"
+      - "tibia 上(无 motor 终端)"
+    bend_radius_min_mm: 8
+
+  signal_ffc:
+    from: "body-side 主控板 SPI bus + LDO_3V3_ENC"
+    to:   "AS5047P × 3(abduction/pitch/knee 关节末端磁铁座旁)"
+    pinout: "SCK / MOSI / MISO / CS_abd / CS_pitch / CS_knee / +3V3 / GND = 8 线 + 屏蔽,JST-SH 8P 兼容"
+    path: "与 power_ffc 同侧并行走,但中间必须夹 GND 走线包地(避免 PWM 串扰)"
+    bend_radius_min_mm: 5
+    service_loops_required: "同 power_ffc 三处旋转轴服务环"
+
+  imu_cable:
+    from: "MPU6050 模块 (femur 中段顶面,v1 保留)"
+    to:   "主控 I2C"
+    notes: "v2 是否保留 IMU 待 hardware 在 LF-HW-2 主控板上敲定;若保留,沿 signal_ffc 同侧走"
+    bend_radius_min_mm: 4
+
+  general_rules:
+    - "所有过关节线缆走旋转轴附近(转角越靠轴,弧长变化越小)"
+    - "线缆固定点间距 ≤ 30 mm,3M VHB 或卡扣"
+    - "禁止用扎带紧束跨关节段(扎死 = 弯折疲劳源)"
+    - "Power FFC 与 Signal FFC 物理分层走(电源在底层,信号在顶层),中间 GND 屏蔽"
+    - "v2 7075-T6 件所有走线槽需保留;不允许下游为减重去掉走线槽"
+
+# ───────────────────────────────────────────────
+# 6. 测量来源 / 引用
+# ───────────────────────────────────────────────
+sources:
+  link_lengths:
+    - "domains/firmware/algo/ik_2dof.py:15-16 (L1=80, L2=70 — v1 固件硬编码值,v2 沿用)"
+    - "domains/mechanical/parts/femur_left.step (CAD 实测)"
+    - "domains/mechanical/parts/tibia_left.step (CAD 实测)"
+    - "L0 = 25 mm:Dave v2 估算,LF-MECH-4 hip_bracket_v2 出图后回填实测"
+  joint_clamps:
+    - "v1: domains/firmware/src/leg_pwm.c:21-24 (HIP 60-120, KNEE 0-90 舵机角)"
+    - "v2 hip_pitch: 重映射到电机角 ±30°(等价 v1 60-120 舵机角)"
+    - "v2 knee: 沿用 v1 [5,88] 收紧值"
+    - "v2 hip_abduction: ±20° = Dave 给 PM 建议值,见 shared/eco-001-leg-geometry-v2.md"
+  masses:
+    - "v1: domains/mechanical/parts/*.json (PETG 打印件称重)"
+    - "v2: 估算,wall_2/3/4mm 三梯度,LF-MECH-5 打样回件后实测覆盖"
+  prd_anchor:
+    - "prd/leg-2dof-v1.md (v1 功能需求,v2 沿用大部分)"
+    - "prd/leg-cf-shank-decision.md (tibia 材料决策 DEC-04 → 7075-T6)"
+    - "shared/plan-leg-lf-v2.md (v2 总计划)"
+  decisions_anchor:
+    - "DEC-01 总线 = (c) 4 子 MCU + CAN-FD"
+    - "DEC-02 编码器 = AS5047P"
+    - "DEC-03 Driver 拓扑 = body-side 12-in-1 + 双 FFC"
+    - "DEC-04 tibia 材料 = 7075-T6 CNC"
+  related_eco:
+    - "shared/eco-001-leg-geometry-v2.md (v1.0 → v2.0 升级通告)"
+
+# ───────────────────────────────────────────────
+# 7. 与既有产物的不一致点(已经在本 spec 中裁定)
+# ───────────────────────────────────────────────
+known_inconsistencies:
+  - source: "domains/simulation/output/leg-inertia-baseline/leg_inertia_baseline.py"
+    they_say: "L1=80mm L2=90mm 总腿长 170mm"
+    we_say:   "L1=80mm L2=70mm 总腿长 150mm"
+    resolution: "simulation 侧 baseline 使用 L2=90 是早期 PLA 腿草案残留;spec 取 L2=70mm,simulation 在 LF-ALGO-2 重跑时按本 spec 更新。"
+  - source: "domains/mechanical/specs/leg-geometry.yaml v0.1 (本文件 v0.1 草案)"
+    they_say: "L2(femur)=50mm L3(tibia)=60mm,按 3-DOF 预建模"
+    we_say:   "L1(femur)=80mm L2(tibia)=70mm"
+    resolution: "v0.1 把 parts/tibia_left.json 的 explode_offset(50mm) 误读成 femur 长度。v1.0 已对齐现役 firmware。"
+  - source: "domains/firmware/src/leg_pwm.c (v1 现役)"
+    they_say: "舵机角系 [60,120] / [0,90],PWM 直驱"
+    we_say:   "v2 改电机角系 ±30° / [5,88],BLDC FOC"
+    resolution: "v1 firmware 不动;v2 启动时另起 leg_foc.c + ik_3dof.py(LF-FW-1/3),不污染 v1 已验证的 leg_pwm.c。"
+
+# ───────────────────────────────────────────────
+# 8. 变更记录
+# ───────────────────────────────────────────────
+changelog:
+  - date: "2026-05-26"
+    version: "v2.1"
+    author: "mechanical (Dave)"
+    related: "LF-MECH-joint-v4"
+    change: |
+      新增 joint_module_cad 块 + 三关节 cad_module 字段。
+      把 v3 单实体 qdd_module placeholder 升级为 joint_module_v4:
+        - stator/rotor 物理拆分(URDF link 切分基准)
+        - AS5047P ⌀6 H7 × 2.5mm 磁铁座(rotor 轴尾,与 stator encoder PCB 正对)
+        - stator 4× M3 径向攻丝(harmonic 外壳 Φ45 BCD,接 parent_link)
+        - rotor  4× M3 通孔(法兰顶面 Φ28 BCD,接 child_link)
+      产物:
+        parts/joint_module_v4.step / _stator.step / _rotor.step
+        output/LF-MECH-joint-v4/joint_module_v4.json
+        output/LF-MECH-joint-v4/joint_v4_iso.png / _exploded.png / _sweep_pitch.png
+      不变:joints 段 axis/pivot/clamp/feedback 全部保持 v2.0 不变。
+      下游影响:
+        - simulation:URDF 生成可按 stator→parent / rotor→child 自动拆分 link
+        - hardware:motor + encoder 集成接口由 joint_module_v4 提供 ground truth
+
+  - date: "2026-05-21"
+    version: "v2.0"
+    author: "mechanical (Dave)"
+    related: "LF-MECH-1; shared/eco-001-leg-geometry-v2.md"
+    change: |
+      v1.0 → v2.0:扩字段,不破坏 v1.0 既有字段语义。
+      新增:
+        - dof_per_leg 2 → 3
+        - links.hip_abductor(L0=25mm,7075-T6 CNC,18 g)
+        - joints.hip_abduction(轴 [1,0,0],clamp ±20°,硬限位 ±25°)
+        - 三关节 feedback.AS5047P + ⌀6 H7 磁铁压入孔(同轴度 ≤0.25mm,深 2.5mm)
+        - workspace.reachable_region_yz(冠状面 abduction 摆幅)
+        - cable_routing 改 power_ffc + signal_ffc 双 FFC 架构(DEC-03)
+        - femur/tibia 三梯度 mass_g_by_wall(2/3/4 mm 壁厚)
+      变更:
+        - tibia.material:"PETG → 待决策" → "7075-T6 CNC"(DEC-04)
+        - femur.material:"PETG" → "7075-T6 CNC"
+        - hip_pitch / knee actuator:mg996r_* → bldc_*(DEC-01)
+        - hip_pitch 角度系:舵机 0-180(中位 90)→ 电机 ±30°(中位 0)
+        - cad_part 路径:加 _v2 后缀;旧 v1 路径保留在 cad_part_v1
+      不变:
+        - L1 = 80 mm,L2 = 70 mm(连杆主链,与 v1 一致)
+        - 坐标系约定(原点在 hip,+X 前 / +Y 下 / +Z 右)
+        - knee 角度系(0° = 共线,90° = 直角折叠)
+        - knee clamp [5, 88]
+      下游影响:
+        - algorithm:LF-ALGO-2 URDF 改 3-DOF + 新 axis 字段
+        - firmware:LF-FW-1 改 ik_3dof.py + 角度系重映射
+      建议值反馈给 PM:
+        - hip_abduction 范围保持 ±20°(plan 估值);v2 单腿原型够用,v3 整机再放大
+  - date: "2026-05-21"
+    version: "v1.0"
+    author: "mechanical (Dave)"
+    change: |
+      v1.0 首版冻结。整合 v1 leg PRD/parts/firmware 实测值。
+      关键决策:连杆长度对齐 firmware (L1=80, L2=70);knee clamp 收紧 [5,88]。
+  - date: "2026-05-21"
+    version: "v0.1"
+    author: "mechanical (Dave)"
+    change: "草案,基于 CAD explode_offset 误读;已被 v1.0 取代。"

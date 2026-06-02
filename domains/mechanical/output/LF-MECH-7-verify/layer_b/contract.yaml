@@ -1,0 +1,170 @@
+# LF-MECH-7 Layer B — cad-vision-verify Mode 2 Classic 合同
+# 派生自:domains/mechanical/specs/leg-geometry.yaml v2.0
+# 跑法:python3 ~/.agents/skills/cad-vision-verify/scripts/verify_loop.py \
+#         --contract ./contract.yaml --ref-dir ./references --output-dir ./
+# 关联:shared/leg-mech-verify-pipeline.md §4
+
+schema_version: "0.1"
+target: "leg_left_front_v2"
+target_step: "domains/mechanical/output/LF-MECH-asm-preview/leg_v2_assembly.step"
+geometry_spec_anchor: "domains/mechanical/specs/leg-geometry.yaml v2.0"
+
+features:
+  hip_bracket:
+    role: "anchor"
+    bbox_mm: [30, 6, 30]
+    bbox_tolerance_mm: 3
+    bbox_rationale: "X=30 锚板宽,Y=6 板厚,Z=30 = 板厚 12 + abduction motor seat 凸出 18(含座圈),与 build_leg_v2.py hip_bracket Z 投影一致"
+    constraints:
+      - type: bbox_axis
+        axis: X
+        value_mm: 30
+        tolerance_mm: 3
+      - type: bbox_axis
+        axis: Z
+        value_mm: 30
+        tolerance_mm: 3
+        rationale: "板本体 12 + abduction motor seat 沿 Z 凸出 18 = 30,非纯板厚"
+      - type: hole_pattern
+        count: 4
+        diameter_mm: 3.5
+        diameter_tolerance_mm: 0.3
+        pattern: rectangular
+        pitch_mm: [22, 22]
+      - type: cylindrical_boss
+        feature: abduction_motor_seat
+        outer_diameter_mm: 25
+        length_mm: 18
+        outer_diameter_tolerance_mm: 2
+    expected_material: "PETG"
+
+  hip_abductor:
+    role: "abduction_arm"
+    bbox_mm: [22, 22, 47]   # 18×14 截面 + ⌀22 motor seat;长 25 + 18 + 4
+    bbox_tolerance_mm: 3
+    constraints:
+      - type: bbox_axis
+        axis: Z
+        value_mm: 47
+        tolerance_mm: 3
+      - type: hole_diameter
+        feature: magnet_seat_root
+        value_mm: 6
+        depth_mm: 2.5
+        tolerance_mm: 0.1
+        location: "Z- 端面中心"
+      - type: cylindrical_boss
+        feature: pitch_motor_seat
+        outer_diameter_mm: 25
+        length_mm: 18
+        outer_diameter_tolerance_mm: 2
+    expected_material: "7075-T6"
+    expected_mass_g_range: [12, 26]
+
+  femur:
+    role: "thigh"
+    bbox_mm: [18, 80, 31]   # 18×24 + 末端 knee_seat 凸出 ~7
+    bbox_tolerance_mm: 3
+    constraints:
+      - type: bbox_axis
+        axis: Y
+        value_mm: 80
+        tolerance_mm: 3
+        rationale: "L1 链路长,与 firmware/algo/ik_3dof.py L1 必须一致"
+      - type: hole_diameter
+        feature: magnet_seat_root
+        value_mm: 6
+        depth_mm: 2.5
+        tolerance_mm: 0.1
+      - type: hole_diameter
+        feature: knee_axis
+        value_mm: 5
+        tolerance_mm: 0.2
+      - type: hole_pattern
+        feature: lightening_holes
+        count: 2
+        diameter_mm: 14
+        axis: X
+        pitch_mm: [24, 24]
+        rationale: "中段 2 个 ⌀14 减重孔(0.35L 与 0.65L)"
+      - type: thin_wall
+        wall_thickness_mm: 3
+        tolerance_mm: 0.5
+        rationale: "wall_3mm baseline,LF-MECH-2 三梯度的中间档"
+    expected_material: "7075-T6"
+    expected_mass_g_range: [20, 40]
+    variants_must_exist:
+      - "domains/mechanical/parts/femur_left_v2_w2.step"
+      - "domains/mechanical/parts/femur_left_v2_w3.step"
+      - "domains/mechanical/parts/femur_left_v2_w4.step"
+
+  tibia:
+    role: "shank"
+    bbox_mm: [14, 71, 20]   # 14×20,长 70 + 足端 ⌀14 半球凸出 1
+    bbox_tolerance_mm: 3
+    constraints:
+      - type: bbox_axis
+        axis: Y
+        value_mm: 71
+        tolerance_mm: 3
+      - type: hole_diameter
+        feature: magnet_seat_root
+        value_mm: 6
+        depth_mm: 2.5
+        tolerance_mm: 0.1
+      - type: hole_diameter
+        feature: knee_axis
+        value_mm: 5
+        tolerance_mm: 0.2
+      - type: feature_present
+        feature: foot_pad_interface
+        description: "末端必须有 ⌀14 凸起,模拟橡胶垫安装座"
+    expected_material: "7075-T6"
+    expected_mass_g_range: [12, 28]
+    variants_must_exist:
+      - "domains/mechanical/parts/tibia_left_v2_w2.step"
+      - "domains/mechanical/parts/tibia_left_v2_w3.step"
+      - "domains/mechanical/parts/tibia_left_v2_w4.step"
+
+assembly:
+  expected_total_length_mm: 175   # L0(25) + L1(80) + L2(70) ≈ 175
+  total_length_tolerance_mm: 5    # 5/29 收紧 15→5(testing 反馈 ±8.6% 过松,改 ±2.9%)
+  total_length_segments_mm:
+    L0_hip_to_pitch: 25
+    L1_femur: 80
+    L2_tibia: 70
+    per_segment_tolerance_mm: 2   # 各段 ±2,合计 ±5 与 expected 上行一致
+  joint_count: 3
+  joint_types: ["revolute_hip_abduction", "revolute_hip_pitch", "revolute_knee"]
+
+# ───────── Layer B 视觉验收 ─────────
+visual_verification:
+  views: [front, back, top, bottom, left, right, iso]
+  reference_images_dir: "./references"
+  reference_images_required:
+    - mini_cheetah_leg.jpg
+    - unitree_a1_leg.jpg
+  reference_images_optional:
+    - design_sketch.jpg
+  comparison_mode_priority: [ai_vision, opencv, manual]
+  pass_threshold: 80
+  warn_threshold: 60
+
+# ───────── 失败回路根因模板 ─────────
+fix_routing:
+  root_cause_A:  # 数据源错(yaml 估值不准)
+    target_file: "domains/mechanical/specs/leg-geometry.yaml"
+    eco_required: true
+    rationale: "leg-geometry.yaml 是 v2.0 frozen,任何改动必须走 ECO"
+  root_cause_B:  # contract 错(本文件约束写得太松/太严)
+    target_file: "domains/mechanical/output/LF-MECH-7-verify/layer_b/contract.yaml"
+    eco_required: false
+  root_cause_C:  # 代码错(build123d 实现与 spec 不一致)
+    target_file: "domains/mechanical/output/LF-MECH-asm-preview/build_leg_v2.py"
+    eco_required: false
+
+# ───────── 已知诚实边界(给 testing 看的) ─────────
+honest_limits:
+  - "本 contract.yaml 用 bbox + 关键孔 + 凸台粗描特征,不是精确装配尺寸链;细节配合公差由 LF-MECH-2/3 出图阶段的 PDF 工程图承担,不在视觉验收范围"
+  - "ai_vision 模式需 ANTHROPIC_API_KEY,沙箱内通常没有,降级到 opencv / manual 时 testing 必须人工目检并签字"
+  - "7-view 截图依赖 ocp_vscode + OCP CAD Viewer 或 VTK 后端,headless 跑用 vtk 兜底(质量略糊但够看比例)"

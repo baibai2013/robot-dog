@@ -1,0 +1,77 @@
+[
+  {
+    "name": "hip_bracket_left_v2",
+    "status": "PASS",
+    "bbox_mm": [
+      36.0,
+      25.0,
+      30.0
+    ],
+    "volume_mm3": 5097.56,
+    "mass_g": 6.47,
+    "material": "PETG",
+    "n_solids": 1,
+    "step_roundtrip_diff_pct": 0.0,
+    "issues": []
+  },
+  {
+    "name": "hip_abductor_left_v2",
+    "status": "PASS",
+    "bbox_mm": [
+      25.0,
+      25.0,
+      47.0
+    ],
+    "volume_mm3": 9529.57,
+    "mass_g": 26.78,
+    "material": "7075-T6",
+    "n_solids": 1,
+    "step_roundtrip_diff_pct": 0.0,
+    "issues": []
+  },
+  {
+    "name": "femur_left_v2",
+    "status": "PASS",
+    "bbox_mm": [
+      24.0,
+      88.0,
+      28.0
+    ],
+    "volume_mm3": 19173.02,
+    "mass_g": 53.88,
+    "material": "7075-T6",
+    "n_solids": 1,
+    "step_roundtrip_diff_pct": 0.0,
+    "issues": []
+  },
+  {
+    "name": "tibia_left_v2",
+    "status": "PASS",
+    "bbox_mm": [
+      14.0,
+      73.0,
+      20.0
+    ],
+    "volume_mm3": 13477.32,
+    "mass_g": 37.87,
+    "material": "7075-T6",
+    "n_solids": 1,
+    "step_roundtrip_diff_pct": 0.0,
+    "issues": []
+  },
+  {
+    "name": "leg_v2_assembly",
+    "status": "PASS",
+    "bbox_mm": [
+      87.72,
+      135.06,
+      58.0
+    ],
+    "volume_mm3": 47277.47,
+    "mass_g": 118.19,
+    "material": "MIXED",
+    "n_solids": 4,
+    "step_roundtrip_diff_pct": 0.0,
+    "issues": []
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "id": "leg-front-final",
+  "name": "Left Front Leg Assembly (v3 links + v4 joint modules)",
+  "owner": "mechanical",
+  "version": "v1.0",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.1",
+  "load_analysis_anchor": "domains/mechanical/specs/leg-load-analysis.md v1.0",
+  "pose": {
+    "abd_deg": 0.0,
+    "pitch_deg": 0.0,
+    "knee_deg": 45.0
+  },
+  "key_points_leg_xyz_mm": {
+    "hip_pivot": [
+      0,
+      0,
+      0
+    ],
+    "abd_to_pitch_pivot": [
+      69.0,
+      0.0,
+      0.0
+    ],
+    "knee_pivot": [
+      69.0,
+      80.0,
+      0.0
+    ],
+    "foot_tip": [
+      118.5,
+      129.5,
+      0.0
+    ]
+  },
+  "placed": [
+    {
+      "slug": "asm_00_hip_bracket_left_v3",
+      "label": "hip_bracket_left_v3",
+      "color": "lightslategray"
+    },
+    {
+      "slug": "asm_01_hip_abduction_stator",
+      "label": "hip_abduction_stator",
+      "color": "dimgray"
+    },
+    {
+      "slug": "asm_02_hip_abduction_rotor",
+      "label": "hip_abduction_rotor",
+      "color": "darkorange"
+    },
+    {
+      "slug": "asm_03_hip_abductor_left_v3",
+      "label": "hip_abductor_left_v3",
+      "color": "steelblue"
+    },
+    {
+      "slug": "asm_04_hip_pitch_stator",
+      "label": "hip_pitch_stator",
+      "color": "dimgray"
+    },
+    {
+      "slug": "asm_05_hip_pitch_rotor",
+      "label": "hip_pitch_rotor",
+      "color": "darkorange"
+    },
+    {
+      "slug": "asm_06_femur_left_v3",
+      "label": "femur_left_v3",
+      "color": "navy"
+    },
+    {
+      "slug": "asm_07_knee_stator",
+      "label": "knee_stator",
+      "color": "dimgray"
+    },
+    {
+      "slug": "asm_08_knee_rotor",
+      "label": "knee_rotor",
+      "color": "darkorange"
+    },
+    {
+      "slug": "asm_09_tibia_left_v3",
+      "label": "tibia_left_v3",
+      "color": "firebrick"
+    }
+  ],
+  "files": {
+    "assembly_step": "domains/mechanical/output/LF-MECH-leg-front/leg_front_final.step",
+    "assembly_stl": "domains/mechanical/output/LF-MECH-leg-front/leg_front_final.stl"
+  }
+}

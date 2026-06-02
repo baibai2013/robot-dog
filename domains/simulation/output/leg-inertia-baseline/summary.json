@@ -1,0 +1,27 @@
+{
+  "L1_mm": 80.0,
+  "L2_mm": 90.0,
+  "leg_mass_g": 200.0,
+  "swing_mass_g": 145.00000000000003,
+  "J_total_g_mm2": 1441.9309583333336,
+  "tau_static_Nm": 0.12679425000000002,
+  "tau_dynamic_Nm": 0.14419309583333337,
+  "tau_peak_Nm": 0.2709873458333334,
+  "peak_over_static": 2.13722109506806,
+  "headroom_vs_rated": 3.401727476112314,
+  "alpha_design_rad_s2": 100.0,
+  "dtau_peak_per_100g_Nm": {
+    "hip_axis": 0.0,
+    "thigh_mid": 0.05524,
+    "knee_axis": 0.14248,
+    "shank_mid": 0.278875,
+    "foot_end": 0.45577
+  },
+  "J_cum_pct": {
+    "hip_axis": 0.0,
+    "thigh_mid": 0.7425251492190312,
+    "knee_axis": 30.340800817930976,
+    "shank_mid": 43.30896015218938,
+    "foot_end": 100.0
+  }
+}

@@ -10,6 +10,8 @@
       "qty": 1,
       "unit_price": 32.0,
       "total": 32.0,
+      "mass_g": 9.0,
+      "mass_source": "Espressif DevKitC-1 board typical (公开资料一致 9-10g)",
       "datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-devkitc-1_v1.1_schematics.pdf",
       "vendors": [
         {
@@ -68,6 +70,8 @@
       "qty": 1,
       "unit_price": 75.0,
       "total": 75.0,
+      "mass_g": 175.0,
+      "mass_source": "3S 18650 pack 估算: 3×46g 电芯 + 30g 持架/PCM/线 + 7g 外壳",
       "datasheet": "https://example.com/18650-datasheet.pdf",
       "vendors": [
         {
@@ -104,6 +108,8 @@
       "qty": 1,
       "unit_price": 12.0,
       "total": 12.0,
+      "mass_g": 10.0,
+      "mass_source": "LM2596/MP1584 mini buck 模块 typical 8-12g",
       "vendors": [
         {
           "name": "DigiKey",
@@ -143,6 +149,8 @@
       "qty": 1,
       "unit_price": 6.0,
       "total": 6.0,
+      "mass_g": 5.0,
+      "mass_source": "GY-521 MPU6050 breakout typical 4-6g",
       "datasheet": "https://invensense.tdk.com/products/motion-tracking/6-axis/mpu-6050",
       "vendors": [
         {
@@ -187,6 +195,8 @@
       "qty": 1,
       "unit_price": 28.0,
       "total": 28.0,
+      "mass_g": 55.0,
+      "mass_source": "Tower Pro datasheet '55gm'(components101 已确认)",
       "datasheet": "https://datasheetspdf.com/pdf/839028/Tower/MG996R/1",
       "vendors": [
         {
@@ -233,6 +243,8 @@
       "qty": 1,
       "unit_price": 28.0,
       "total": 28.0,
+      "mass_g": 55.0,
+      "mass_source": "Tower Pro datasheet '55gm'(components101 已确认)",
       "datasheet": "https://datasheetspdf.com/pdf/839028/Tower/MG996R/1",
       "vendors": [
         {
@@ -279,6 +291,8 @@
       "qty": 20,
       "unit_price": 0.1,
       "total": 2.0,
+      "mass_g": 1.0,
+      "mass_source": "M3×8 不锈钢单颗 ~1.0g(McMaster 数据)",
       "vendors": [
         {
           "name": "McMaster-Carr",

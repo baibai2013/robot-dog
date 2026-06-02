@@ -1,0 +1,17 @@
+gait,leg,joint,peak_abs_Nm,rms_Nm
+trot,FL,hip,2.1063,0.2746
+trot,FL,knee,0.3907,0.1218
+trot,FR,hip,1.8075,0.2570
+trot,FR,knee,0.3261,0.1133
+trot,RL,hip,1.0396,0.1760
+trot,RL,knee,0.5000,0.1933
+trot,RR,hip,0.7580,0.1903
+trot,RR,knee,0.7092,0.2154
+bound,FL,hip,1.1325,0.2118
+bound,FL,knee,0.5139,0.0866
+bound,FR,hip,1.0751,0.1684
+bound,FR,knee,0.4390,0.0812
+bound,RL,hip,3.2844,0.4678
+bound,RL,knee,3.2956,0.5090
+bound,RR,hip,3.3517,0.4403
+bound,RR,knee,3.1615,0.4617

@@ -1,0 +1,55 @@
+{
+  "id": "femur_left_v2",
+  "name": "Femur Shell v2 (Left Leg Thigh, 7075-T6)",
+  "owner": "mechanical",
+  "version": "v2.0",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "mass_g": 54.8,
+  "volume_mm3": 19492.6,
+  "material": "7075-T6 CNC",
+  "length_mm": 80.0,
+  "magnet_seat": {
+    "dia_mm": 6.0,
+    "depth_mm": 2.5,
+    "fit": "H7",
+    "concentricity_max_mm": 0.25,
+    "purpose": "AS5047P 磁铁压入孔"
+  },
+  "explode_offset": [
+    0,
+    30,
+    0
+  ],
+  "color": "#a78bfa",
+  "transform": {
+    "translation": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "mount_points": [
+    {
+      "id": "hip_mount",
+      "mounted_to": "hip_pitch BLDC 输出轴",
+      "fastener": "M3×6 + nylock"
+    },
+    {
+      "id": "knee_mount",
+      "mounted_to": "knee BLDC 定子",
+      "fastener": "M3×8"
+    }
+  ],
+  "wall_grades": [
+    "wall_2mm",
+    "wall_3mm",
+    "wall_4mm"
+  ],
+  "default_wall": "wall_3mm"
+}

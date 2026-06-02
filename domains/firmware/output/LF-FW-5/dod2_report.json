@@ -1,0 +1,33 @@
+{
+  "n_samples": 1000,
+  "seed": 42,
+  "ctrl_dt_s": 0.004,
+  "n_in_workspace": 582,
+  "n_projected_or_oor": 418,
+  "status_counts": {
+    "OK": 0,
+    "OK_DLS": 0,
+    "OK_CLAMPED": 0,
+    "OK_JERK_LIMITED": 582,
+    "OUT_OF_REACH": 418,
+    "DLS_DIVERGED": 0,
+    "INTERNAL_ERROR": 0
+  },
+  "flag_counts": {
+    "JOINT_CLAMPED": 701,
+    "JERK_LIMITED": 1000,
+    "DLS_USED": 0,
+    "WORKSPACE_PROJECTED": 418,
+    "HYSTERESIS_HOLD": 0,
+    "SOLVER_FALLBACK": 0,
+    "ABDUCTION_CLAMPED": 228
+  },
+  "violations": {
+    "nan_count": 0,
+    "joint_out_of_clamp_count": 0,
+    "jerk_violation_count": 0,
+    "nan_first5": [],
+    "joint_out_of_clamp_first5": [],
+    "jerk_violation_first5": []
+  }
+}

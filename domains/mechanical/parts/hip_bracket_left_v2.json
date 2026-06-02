@@ -1,0 +1,80 @@
+{
+  "id": "hip_bracket_left_v2",
+  "name": "Hip Bracket v2 (Left Leg Anchor, with hip_abduction face)",
+  "owner": "mechanical",
+  "version": "v2.0",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "mass_g": 17.8,
+  "volume_mm3": 35116.4,
+  "material": "PETG (v2 单腿原型) → 7075-T6 CNC v3 计划",
+  "infill_factor": 0.4,
+  "explode_offset": [
+    0,
+    50,
+    0
+  ],
+  "color": "#22d3ee",
+  "transform": {
+    "translation": [
+      0,
+      30,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "geometry": {
+    "seat_size_mm": [
+      70.0,
+      5.0,
+      30.0
+    ],
+    "abduction_cylinder": {
+      "od_mm": 36.0,
+      "id_mm": 22.0,
+      "len_mm": 28.0,
+      "bldc_flange_pcd_mm": 28.0,
+      "bldc_flange_holes": 4,
+      "bldc_flange_screw": "M2.5"
+    },
+    "as5047p_boss": {
+      "od_mm": 14.0,
+      "len_mm": 3.0,
+      "magnet_hole_dia_mm": 6.0,
+      "magnet_hole_depth_mm": 2.5,
+      "concentricity_max_mm": 0.25,
+      "note": "boss 上磁铁孔实际刻在 abductor 臂上(LF-MECH 后续件);此 boss 仅作 AS5047P PCB 安装面 + 同轴标记"
+    },
+    "hard_stop_deg": 25.0,
+    "cable_hole_size_mm": [
+      12.0,
+      6.0
+    ]
+  },
+  "mount_points": [
+    {
+      "id": "chassis_seat",
+      "fastener": "M3×6 + nylock × 4"
+    },
+    {
+      "id": "abduction_motor_seat",
+      "fastener": "M2.5×6 × 4"
+    },
+    {
+      "id": "as5047p_pcb_seat",
+      "fastener": "M2×4 × 2(PCB 边缘)"
+    }
+  ],
+  "downstream": {
+    "mates_with": "hip_abductor_left_v2(LF-MECH 后续 abductor 臂件,绕 +X 轴 ±20°)",
+    "consumed_by": [
+      "integration: 装配检查",
+      "hardware: AS5047P PCB 板安装定位",
+      "firmware: 软限位 ±20° 来自 leg-geometry.yaml,bracket 物理硬限位 ±25°"
+    ]
+  }
+}

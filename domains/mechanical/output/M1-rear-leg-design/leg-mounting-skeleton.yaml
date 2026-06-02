@@ -1,0 +1,90 @@
+# 4 腿挂点姿态 + sign 表骨架 — 来自 M1-rear-leg-design 决策
+#
+# 状态: 🟡 骨架 — wx, wy, wz 由 M1-body-layout 落定后回填,届时升级为
+#        domains/mechanical/specs/leg-mounting.yaml v1.0
+#
+# 消费方:
+#   - simulation (URDF 生成器): 取 mount_transform 排 4 腿 link
+#   - algorithm  (IK 4 腿): 取 mount_transform 走 §3.1 transform-target 范式
+#   - firmware   (ik_3dof.py): 取 motor_sign 走 §3.2 派生形式
+#
+# 严格约束: motor_sign 必须与 mount_transform 等价 — 改一处必改另一处,
+#           本文档下一版增 lint 脚本 leg-mounting-lint.py 自动校验。
+
+schema_version: "0.1"
+spec_id: "leg-mounting"
+spec_version: "v0.1-skeleton"
+spec_date: "2026-06-02"
+owner: "mechanical (Dave)"
+status: "skeleton"
+applies_to: "all 4 legs (lf, rf, lr, rr)"
+geometry_anchor: "domains/mechanical/specs/leg-geometry.yaml@v2.1"
+
+# 待 M1-body-layout 给出
+body_layout_pending:
+  half_wheelbase_mm: null     # wx: hip pivot 离 body 中心的 ±X 距离
+  half_track_mm:     null     # wz: hip pivot 离 body 中心的 ±Z 距离
+  hip_height_mm:     null     # wy: hip pivot 在 body 几何中心下方的 +Y 距离
+
+legs:
+  lf:                         # left front (基准腿,等同 leg-geometry.yaml v2.1)
+    role: "reference"
+    mount_position_body_mm: ["+wx", "+wy", "-wz"]
+    mount_rotation_euler_deg: [0, 0, 0]      # rx, ry, rz (extrinsic XYZ)
+    motor_sign:                              # 占位 +1, 待 algorithm closed-form IK 推后填
+      hip_abduction: +1                      # status: pending_algo_derivation
+      hip_pitch:     +1                      # status: pending_algo_derivation
+      knee:          +1                      # status: pending_algo_derivation
+
+  rf:                         # right front
+    role: "front-right (mirror about +X axis)"
+    mount_position_body_mm: ["+wx", "+wy", "+wz"]
+    mount_rotation_euler_deg: [180, 0, 0]
+    motor_sign:
+      hip_abduction: null                    # status: pending_algo_derivation
+      hip_pitch:     null
+      knee:          null
+
+  lr:                         # left rear (X 型膝向核心: 绕 +Y 翻 180°)
+    role: "rear-left (X configuration via 180° about +Y)"
+    mount_position_body_mm: ["-wx", "+wy", "-wz"]
+    mount_rotation_euler_deg: [0, 180, 0]
+    motor_sign:
+      hip_abduction: null                    # status: pending_algo_derivation
+      hip_pitch:     null
+      knee:          null
+
+  rr:                         # right rear
+    role: "rear-right (compound: front-mirror + rear-flip)"
+    mount_position_body_mm: ["-wx", "+wy", "+wz"]
+    mount_rotation_euler_deg: [180, 180, 0]
+    motor_sign:
+      hip_abduction: null                    # status: pending_algo_derivation
+      hip_pitch:     null
+      knee:          null
+
+# clamp_deg / mechanical_limit_deg / feedback / cad_module 等
+# 全部继承 leg-geometry.yaml v2.1, 4 腿一致, 此处不再重复
+
+inherited_from_leg_geometry:
+  - "joints.hip_abduction.clamp_deg = [-20, 20]"
+  - "joints.hip_pitch.clamp_deg_motor = [-30, 30]"
+  - "joints.knee.clamp_deg = [5, 88]"
+  - "all joints feedback.sensor = AS5047P"
+  - "all joints cad_module = joint_module_v4"
+  - "links.{femur, tibia, hip_abductor, hip_bracket} cad_part 同一套 STEP 引用"
+
+# 配置文档锚点
+references:
+  - "domains/mechanical/output/M1-rear-leg-design/README.md (本任务设计文档)"
+  - "domains/mechanical/specs/leg-geometry.yaml v2.1 (单腿几何 single source of truth)"
+  - "domains/mechanical/output/M0-reference-survey/reference-survey.md (Mini Cheetah/A1/Spot 4 腿同模组先例)"
+
+changelog:
+  - date: "2026-06-02"
+    version: "v0.1-skeleton"
+    author: "mechanical (Dave)"
+    related: "M1-rear-leg-design"
+    change: |
+      首版骨架。X 型膝向 + 同模组翻装方案落地,4 腿 mount transform
+      与 motor sign 表对齐。wx/wy/wz 待 PM M1-body-layout 落定。

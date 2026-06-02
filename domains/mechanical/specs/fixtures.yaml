@@ -1,0 +1,28 @@
+# 标定夹具登记簿 — leg-LF v2 标定 SOP §1.2
+#
+# 每套夹具(F-BASE + F-VBLOCK-ABD + F-PIN-PITCH + F-PIN-KNEE 四件)分配唯一序列号,
+# 标定时填到 leg-geometry.yaml.calibration.fixture_serial 字段。
+#
+# 关联文档:shared/leg-calibration-sop.md
+
+schema_version: "1.0"
+spec_id: "leg-calibration-fixtures"
+owner: "mechanical (Dave)"
+
+fixtures:
+  - serial: "CAL-LFv2-001"
+    status: "planned"           # planned / commissioned / retired
+    created_date: null          # 加工完成日,实物到位后回填
+    parts:
+      F-BASE:           "domains/mechanical/parts/cal_fixtures/cal_base_v1.step"
+      F-VBLOCK-ABD:     "domains/mechanical/parts/cal_fixtures/cal_vblock_abd_v1.step"
+      F-PIN-PITCH:      "domains/mechanical/parts/cal_fixtures/cal_pin_pitch_d4_v1.step"
+      F-PIN-KNEE:       "domains/mechanical/parts/cal_fixtures/cal_pin_knee_d3_v1.step"
+    measured_offset_mm:        # 出厂量块校验后的对中偏移,实测后回填
+      vblock_abd_residual_deg: null
+      pin_pitch_clearance_mm:  null
+      pin_knee_clearance_mm:   null
+    calibrated_against:         # 标定本套夹具用的量块/参考件
+      - "Mitutoyo gauge block set 516-933-26 (国家标准 0 级)"
+      - "Mitutoyo digital level Pro 360 (0.01° 分辨率)"
+    notes: "首套,LF-MECH-2/3 出图阶段同步交付"

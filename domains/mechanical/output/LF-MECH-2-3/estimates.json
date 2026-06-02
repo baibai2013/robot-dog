@@ -1,0 +1,171 @@
+{
+  "version": "v2.0",
+  "task": "LF-MECH-2 + LF-MECH-3",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "material": "7075-T6 CNC",
+  "rho_g_mm3": 0.00281,
+  "sigma_y_mpa": 503.0,
+  "sigma_uts_mpa": 572.0,
+  "sigma_endurance_mpa": 159.0,
+  "load_static": {
+    "f_foot_peak_n": 7.68,
+    "safety_factor_load": 2.0,
+    "f_static_n": 15.36
+  },
+  "load_fatigue": {
+    "f_foot_rms_n": 3.64,
+    "kt_hole": 2.5
+  },
+  "magnet_seat_global": {
+    "dia_mm": 6.0,
+    "depth_mm": 2.5,
+    "fit": "H7",
+    "concentricity_max_mm": 0.25,
+    "encoder": "AS5047P (DEC-02)",
+    "locations": [
+      "femur 根部(-X 端面),hip_pitch 反馈",
+      "tibia 根部(-X 端面),knee 反馈",
+      "hip_abductor 臂 abduction 端(-Z 端面),hip_abduction 反馈"
+    ]
+  },
+  "femur": {
+    "length_mm": 80.0,
+    "section_mm": [
+      25.0,
+      18.0
+    ],
+    "grades": {
+      "wall_2mm": {
+        "wall_thickness_mm": 2.0,
+        "lighten_dia_mm": 12.0,
+        "estimated_mass_g": 43.8,
+        "volume_mm3": 15589.1,
+        "static": {
+          "max_bending_stress_mpa": 1.51,
+          "sf_yield": 334.2,
+          "sf_ultimate": 380.1
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 0.89,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 178.3
+        },
+        "step_file": "femur_left_v2_w2.step"
+      },
+      "wall_3mm": {
+        "wall_thickness_mm": 3.0,
+        "lighten_dia_mm": 10.0,
+        "estimated_mass_g": 54.8,
+        "volume_mm3": 19492.6,
+        "static": {
+          "max_bending_stress_mpa": 1.17,
+          "sf_yield": 428.2,
+          "sf_ultimate": 486.9
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 0.7,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 228.5
+        },
+        "step_file": "femur_left_v2_w3.step"
+      },
+      "wall_4mm": {
+        "wall_thickness_mm": 4.0,
+        "lighten_dia_mm": 8.0,
+        "estimated_mass_g": 65.1,
+        "volume_mm3": 23179.9,
+        "static": {
+          "max_bending_stress_mpa": 1.03,
+          "sf_yield": 488.2,
+          "sf_ultimate": 555.1
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 0.61,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 260.5
+        },
+        "step_file": "femur_left_v2_w4.step"
+      }
+    }
+  },
+  "tibia": {
+    "length_mm": 70.0,
+    "section_mm": [
+      20.0,
+      15.0
+    ],
+    "grades": {
+      "wall_2mm": {
+        "wall_thickness_mm": 2.0,
+        "lighten_dia_mm": 10.0,
+        "estimated_mass_g": 28.9,
+        "volume_mm3": 10302.2,
+        "static": {
+          "max_bending_stress_mpa": 2.09,
+          "sf_yield": 240.2,
+          "sf_ultimate": 273.1
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 1.24,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 128.1
+        },
+        "step_file": "tibia_left_v2_w2.step"
+      },
+      "wall_3mm": {
+        "wall_thickness_mm": 3.0,
+        "lighten_dia_mm": 8.0,
+        "estimated_mass_g": 36.6,
+        "volume_mm3": 13027.3,
+        "static": {
+          "max_bending_stress_mpa": 1.69,
+          "sf_yield": 297.8,
+          "sf_ultimate": 338.7
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 1.0,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 158.9
+        },
+        "step_file": "tibia_left_v2_w3.step"
+      },
+      "wall_4mm": {
+        "wall_thickness_mm": 4.0,
+        "lighten_dia_mm": 6.0,
+        "estimated_mass_g": 43.4,
+        "volume_mm3": 15446.1,
+        "static": {
+          "max_bending_stress_mpa": 1.53,
+          "sf_yield": 329.5,
+          "sf_ultimate": 374.7
+        },
+        "fatigue": {
+          "sigma_alt_mpa": 0.9,
+          "sigma_endurance_mpa": 159.0,
+          "kt_hole": 2.5,
+          "sf_endurance": 175.8
+        },
+        "step_file": "tibia_left_v2_w4.step"
+      }
+    }
+  },
+  "hip_abductor": {
+    "length_mm": 25.0,
+    "estimated_mass_g": 35.8,
+    "volume_mm3": 12733.5,
+    "boss_dia_mm": 22.0,
+    "step_file": "hip_abductor_left_v2.step"
+  },
+  "v2_active_mass_g_estimate": {
+    "wall_2mm": 108.5,
+    "wall_3mm": 127.2,
+    "wall_4mm": 144.3,
+    "v2_target_g": 70.0,
+    "note": "活动质量(femur+tibia+abductor),不含 hip_bracket(17.8g)"
+  }
+}

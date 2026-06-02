@@ -1,0 +1,45 @@
+# DEV-ONLY:开发期 calibration: section + 几何/clamp 镜像 stub,用于 LF-FW-6 e2e 烟测。
+#
+# 真实标定数据由 mechanical 跑 SOP(shared/leg-calibration-sop.md §2)写入
+# domains/mechanical/specs/leg-geometry.yaml。本文件只是为了让 firmware 在
+# 真实标定流程跑通之前,gen_cal_hash.py + cal_check 全链路能被冒烟测试。
+#
+# SOP v0.2 §3.3 的 13 字段:零位 motor_deg ×3 + L0/L1/L2/knee_pivot_x +
+# clamp_abd/pitch/knee × 2 + fixture_serial。几何/clamp 必须与真 yaml 一致,
+# 否则 e2e hash 不能反映"真 yaml 改哪些字段会触发 ECAL_HASH_MISMATCH"。
+
+# 几何主链镜像 leg-geometry.yaml v2.0(只抽进 hash 的字段)
+links:
+  hip_abductor:
+    length_mm: 25
+  femur:
+    length_mm: 80
+  tibia:
+    length_mm: 70
+
+joints:
+  knee:
+    pivot_xyz_mm: [80, 0, 0]
+
+joint_clamps:
+  hip_abduction:
+    clamp_deg: [-20, 20]
+  hip_pitch:
+    clamp_deg_motor: [-30, 30]
+  knee:
+    clamp_deg: [5, 88]
+
+# SOP §3.2 标定结果落点
+calibration:
+  calibration_timestamp: "2026-05-21T14:00:00Z"
+  operator: "agent:firmware:dev-stub"
+  fixture_serial: "CAL-LFv2-DEV"
+  zero_offsets_deg:
+    hip_abduction: -0.0500
+    hip_pitch:      0.1200
+    knee:          -0.0800
+  capture_metadata:
+    samples_per_joint: 200
+    sample_method: "median"
+    foot_tip_residual_mm: 0.07
+  schema_version: "1.0"

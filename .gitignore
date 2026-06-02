@@ -6,3 +6,14 @@ node_modules/
 
 # Superpowers brainstorm skill working dir (HTML drafts + server state)
 .superpowers/
+
+# CAD 本地 venv(900M+,不入库)
+.venv-cad-local/
+# CRDT 协编收件箱运行态(含媒体上传等二进制)
+_inbox/
+# CRDT 分节协编工作文档 / 测试临时件(transient)
+crdt-sectioned-*.md
+cc-test.md
+*.bak
+*.tmp
+.venv-cad/

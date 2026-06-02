@@ -1,0 +1,134 @@
+{
+  "trot": [
+    {
+      "gait": "trot",
+      "leg": "FL",
+      "joint": "hip",
+      "peak_abs_Nm": 2.439332,
+      "rms_Nm": 0.3340694409634894,
+      "p95_abs_Nm": 0.5449204999999999
+    },
+    {
+      "gait": "trot",
+      "leg": "FL",
+      "joint": "knee",
+      "peak_abs_Nm": 0.610922,
+      "rms_Nm": 0.18664797946274425,
+      "p95_abs_Nm": 0.38163674999999997
+    },
+    {
+      "gait": "trot",
+      "leg": "FR",
+      "joint": "hip",
+      "peak_abs_Nm": 2.454795,
+      "rms_Nm": 0.32251298136726214,
+      "p95_abs_Nm": 0.52133495
+    },
+    {
+      "gait": "trot",
+      "leg": "FR",
+      "joint": "knee",
+      "peak_abs_Nm": 0.557767,
+      "rms_Nm": 0.16150844782360974,
+      "p95_abs_Nm": 0.32610154999999985
+    },
+    {
+      "gait": "trot",
+      "leg": "RL",
+      "joint": "hip",
+      "peak_abs_Nm": 1.619742,
+      "rms_Nm": 0.2824076935504768,
+      "p95_abs_Nm": 0.5518504
+    },
+    {
+      "gait": "trot",
+      "leg": "RL",
+      "joint": "knee",
+      "peak_abs_Nm": 0.900862,
+      "rms_Nm": 0.28440342766439775,
+      "p95_abs_Nm": 0.58748715
+    },
+    {
+      "gait": "trot",
+      "leg": "RR",
+      "joint": "hip",
+      "peak_abs_Nm": 1.522656,
+      "rms_Nm": 0.2403316691937935,
+      "p95_abs_Nm": 0.48424695
+    },
+    {
+      "gait": "trot",
+      "leg": "RR",
+      "joint": "knee",
+      "peak_abs_Nm": 0.744782,
+      "rms_Nm": 0.26272242226164294,
+      "p95_abs_Nm": 0.54017695
+    }
+  ],
+  "bound": [
+    {
+      "gait": "bound",
+      "leg": "FL",
+      "joint": "hip",
+      "peak_abs_Nm": 8.623846,
+      "rms_Nm": 0.8722942495855781,
+      "p95_abs_Nm": 0.4316405999999999
+    },
+    {
+      "gait": "bound",
+      "leg": "FL",
+      "joint": "knee",
+      "peak_abs_Nm": 1.542358,
+      "rms_Nm": 0.20901149228481433,
+      "p95_abs_Nm": 0.29689845
+    },
+    {
+      "gait": "bound",
+      "leg": "FR",
+      "joint": "hip",
+      "peak_abs_Nm": 8.103728,
+      "rms_Nm": 0.8023518327898407,
+      "p95_abs_Nm": 0.3871064999999999
+    },
+    {
+      "gait": "bound",
+      "leg": "FR",
+      "joint": "knee",
+      "peak_abs_Nm": 1.44225,
+      "rms_Nm": 0.19288788872332463,
+      "p95_abs_Nm": 0.2560671999999999
+    },
+    {
+      "gait": "bound",
+      "leg": "RL",
+      "joint": "hip",
+      "peak_abs_Nm": 2.714516,
+      "rms_Nm": 0.48160575739497924,
+      "p95_abs_Nm": 0.9576316999999996
+    },
+    {
+      "gait": "bound",
+      "leg": "RL",
+      "joint": "knee",
+      "peak_abs_Nm": 1.232714,
+      "rms_Nm": 0.44797827711448057,
+      "p95_abs_Nm": 1.02296035
+    },
+    {
+      "gait": "bound",
+      "leg": "RR",
+      "joint": "hip",
+      "peak_abs_Nm": 2.837832,
+      "rms_Nm": 0.4471516637972419,
+      "p95_abs_Nm": 0.9138551499999998
+    },
+    {
+      "gait": "bound",
+      "leg": "RR",
+      "joint": "knee",
+      "peak_abs_Nm": 1.346141,
+      "rms_Nm": 0.378126328214119,
+      "p95_abs_Nm": 0.8345499999999999
+    }
+  ]
+}

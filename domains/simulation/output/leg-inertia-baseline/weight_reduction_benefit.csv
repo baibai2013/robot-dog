@@ -1,0 +1,6 @@
+segment,s_mm,delta_J_kgmm2_per_100g,delta_tau_static_Nm_per_100g,delta_tau_dyn_Nm_per_100g,delta_tau_peak_Nm_per_100g,delta_tau_peak_pct_of_baseline
+hip_axis,0,0.00,0.0000,0.0000,0.0000,0.00
+thigh_mid,40,160.00,0.0392,0.0160,0.0552,20.38
+knee_axis,80,640.00,0.0785,0.0640,0.1425,52.58
+shank_mid,125,1562.50,0.1226,0.1562,0.2789,102.91
+foot_end,170,2890.00,0.1668,0.2890,0.4558,168.19

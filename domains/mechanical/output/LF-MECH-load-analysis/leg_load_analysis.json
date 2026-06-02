@@ -1,0 +1,55 @@
+{
+  "load_case": {
+    "robot_mass_kg": 12.0,
+    "g": 9.81,
+    "dynamic_factor": 3.0,
+    "n_support_legs": 1,
+    "lateral_force_ratio": 0.3,
+    "pose_hip_pitch_deg": 0.0,
+    "pose_knee_deg": 45.0,
+    "pose_hip_abduction_deg": 20.0
+  },
+  "foot_force_N": {
+    "static_normal": 117.7,
+    "dynamic_peak_normal": 353.2,
+    "dynamic_lateral": 105.9
+  },
+  "foot_position_mm": {
+    "x": -49.5,
+    "y": 129.5,
+    "z_offset_at_abd": 44.3
+  },
+  "joint_torque_Nm": {
+    "hip_abduction_peak": 13.72,
+    "hip_pitch_peak": 17.48,
+    "knee_peak": 17.48,
+    "peak_demand_per_module": 17.48,
+    "continuous_demand_per_module": 5.83
+  },
+  "femur_wall_3mm": {
+    "section_I_mm4": 9414.0,
+    "section_Z_mm3": 1046.0,
+    "M_root_Nmm": 17480.5,
+    "sigma_max_MPa": 16.71,
+    "SF_yield": 30.1,
+    "P_cr_buckling_N": 1040910.0,
+    "SF_buckling": 2947.4
+  },
+  "tibia_wall_3mm": {
+    "section_I_mm4": 4774.5,
+    "section_Z_mm3": 636.6,
+    "M_root_Nmm": 17480.5,
+    "sigma_max_MPa": 27.46,
+    "SF_yield": 18.3
+  },
+  "joint_screws_M3_12.9": {
+    "rotor_BCD28_count4_F_per_screw_N": 312.2,
+    "rotor_BCD28_SF_shear": 11.2,
+    "stator_BCD45_count4_F_per_screw_N": 194.2,
+    "stator_BCD45_SF_shear": 18.0
+  },
+  "pivot_bore_phi6_x6mm": {
+    "bearing_pressure_MPa": 9.8,
+    "SF_bearing": 35.7
+  }
+}

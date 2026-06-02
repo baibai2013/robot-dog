@@ -1,0 +1,57 @@
+{
+  "id": "joint_module_v4",
+  "name": "QDD Joint Module v4 (stator/rotor split + AS5047P magnet seat)",
+  "owner": "mechanical",
+  "version": "v4.0",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "supersedes": "qdd_module_v3 (placeholder, 单实体无拆分)",
+  "applies_to_joints": [
+    "hip_abduction",
+    "hip_pitch",
+    "knee"
+  ],
+  "envelope": {
+    "outer_dia_mm": 45.0,
+    "total_height_mm": 44.0,
+    "shaft_dia_mm": 8.0
+  },
+  "mass_g_estimate": {
+    "stator": 134.3,
+    "rotor": 25.7,
+    "total": 160.0,
+    "note": "假设全 7075-T6 ρ=2.81 g/cm³ 的上限估算;实际 encoder PCB 段更轻"
+  },
+  "interfaces": {
+    "stator_to_parent_link": {
+      "type": "4× M3 攻丝底孔(径向)",
+      "bolt_circle_dia_mm": 45.0,
+      "z_mm": 28.0,
+      "tap_dia_mm": 2.5,
+      "depth_mm": 6.0
+    },
+    "rotor_to_child_link": {
+      "type": "4× M3 通孔(顶面)",
+      "bolt_circle_dia_mm": 28.0,
+      "z_mm": 38.0,
+      "thru_dia_mm": 3.4
+    }
+  },
+  "magnet_seat": {
+    "dia_mm": 6.0,
+    "depth_mm": 2.5,
+    "fit": "H7",
+    "concentricity_max_mm": 0.25,
+    "location": "rotor 轴尾端面 (z=0)",
+    "purpose": "AS5047P 磁铁压入,与 stator encoder PCB 正对"
+  },
+  "axis_convention": {
+    "rotation_axis": "+Z (rotor 绕 +Z 转)",
+    "stator_face_to_parent": "z=0 (encoder 盖板底)",
+    "rotor_face_to_child": "z=44 (输出法兰顶面)"
+  },
+  "files": {
+    "assembly_step": "domains/mechanical/parts/joint_module_v4.step",
+    "stator_step": "domains/mechanical/parts/joint_module_v4_stator.step",
+    "rotor_step": "domains/mechanical/parts/joint_module_v4_rotor.step"
+  }
+}

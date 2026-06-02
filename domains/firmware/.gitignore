@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+node_modules/
+
+# calib_console.py 临时 buffer(--commit 后自动清,只在 abort/异常下残留)
+.calib_buffer.json
+

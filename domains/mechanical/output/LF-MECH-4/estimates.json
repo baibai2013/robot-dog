@@ -1,0 +1,59 @@
+{
+  "version": "v2.0",
+  "task": "LF-MECH-4",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "mass_g": 17.8,
+  "volume_mm3": 35116.4,
+  "infill_factor": 0.4,
+  "rho_petg_g_mm3": 0.00127,
+  "geometry_summary": {
+    "seat_size_mm": [
+      70.0,
+      5.0,
+      30.0
+    ],
+    "abduction_cylinder": {
+      "od_mm": 36.0,
+      "id_mm": 22.0,
+      "len_mm": 28.0,
+      "bldc_flange_pcd_mm": 28.0,
+      "bldc_flange_holes": 4,
+      "bldc_flange_screw": "M2.5"
+    },
+    "as5047p_boss": {
+      "od_mm": 14.0,
+      "len_mm": 3.0,
+      "magnet_hole_dia_mm": 6.0,
+      "magnet_hole_depth_mm": 2.5,
+      "concentricity_max_mm": 0.25,
+      "note": "boss 上磁铁孔实际刻在 abductor 臂上(LF-MECH 后续件);此 boss 仅作 AS5047P PCB 安装面 + 同轴标记"
+    },
+    "hard_stop_deg": 25.0,
+    "cable_hole_size_mm": [
+      12.0,
+      6.0
+    ]
+  },
+  "mount_points": [
+    {
+      "id": "chassis_seat",
+      "fastener": "M3×6 + nylock × 4"
+    },
+    {
+      "id": "abduction_motor_seat",
+      "fastener": "M2.5×6 × 4"
+    },
+    {
+      "id": "as5047p_pcb_seat",
+      "fastener": "M2×4 × 2(PCB 边缘)"
+    }
+  ],
+  "abduction_clamp_deg": [
+    -20,
+    20
+  ],
+  "abduction_hard_limit_deg": [
+    -25,
+    25
+  ]
+}

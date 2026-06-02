@@ -8,7 +8,7 @@
 | 文件 | 说明 |
 |---|---|
 | [`build_leg_back.py`](build_leg_back.py) | build123d 构建脚本(156 行) |
-| [`leg_back.STEP`](leg_back.STEP) | 4-DOF 后腿 v1 STEP 模型(220 KB,5124 行 ISO-10303-21) |
+| [`leg_back.STEP`](leg_back.STEP) | 4-DOF 后腿 v1 STEP 模型(180 KB,ISO-10303-21) |
 
 ## eval 规范
 
@@ -34,7 +34,7 @@
 
 ```bash
 cd ~/work/robot-dog/domains/mechanical
-.venv-cad-local/bin/python output/evals-mech-leg-v1/build_leg_back.py
+.venv/bin/python output/evals-mech-leg-v1/build_leg_back.py
 ```
 
-输出会重新生成 `leg_back.STEP`,bbox Y 期望 = 250 mm(精确)。
+输出 `leg_back.STEP`(实测 bbox 26 × 263 × 18 mm — Y 263 = 250 kinematic + 13 mm 髋法兰半径外伸,kinematic hip→足端 = 250 mm 精确)。

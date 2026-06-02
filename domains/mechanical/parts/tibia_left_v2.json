@@ -1,0 +1,54 @@
+{
+  "id": "tibia_left_v2",
+  "name": "Tibia Shell v2 (Left Leg Shin, 7075-T6)",
+  "owner": "mechanical",
+  "version": "v2.0",
+  "spec_anchor": "domains/mechanical/specs/leg-geometry.yaml v2.0",
+  "mass_g": 36.6,
+  "volume_mm3": 13027.3,
+  "material": "7075-T6 CNC",
+  "length_mm": 70.0,
+  "magnet_seat": {
+    "dia_mm": 6.0,
+    "depth_mm": 2.5,
+    "fit": "H7",
+    "concentricity_max_mm": 0.25,
+    "purpose": "AS5047P 磁铁压入孔"
+  },
+  "explode_offset": [
+    0,
+    -30,
+    0
+  ],
+  "color": "#f472b6",
+  "transform": {
+    "translation": [
+      0,
+      -50,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "mount_points": [
+    {
+      "id": "knee_top",
+      "mounted_to": "knee BLDC 输出轴",
+      "fastener": "M3×6 + spring washer"
+    },
+    {
+      "id": "foot_pad",
+      "fastener": "rubber pad cementing"
+    }
+  ],
+  "wall_grades": [
+    "wall_2mm",
+    "wall_3mm",
+    "wall_4mm"
+  ],
+  "default_wall": "wall_3mm"
+}

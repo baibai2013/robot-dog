@@ -1,0 +1,130 @@
+{
+  "is_placeholder": false,
+  "overall_score": 82,
+  "verdict": "PASS",
+  "per_feature": [
+    {
+      "feature": "hip_bracket",
+      "shape": 78,
+      "size": 80,
+      "position": 85,
+      "score": 81,
+      "note": "Gray anchor visible with cylindrical motor seat; mounting hole pattern not clearly resolved but plate-like form present."
+    },
+    {
+      "feature": "hip_abductor",
+      "shape": 85,
+      "size": 82,
+      "position": 88,
+      "score": 85,
+      "note": "Orange arm with pitch motor seat boss clearly visible between bracket and femur."
+    },
+    {
+      "feature": "femur",
+      "shape": 88,
+      "size": 85,
+      "position": 90,
+      "score": 88,
+      "note": "Blue thigh with two ⌀14 lightening holes visible in FRONT/BACK; correct elongated Y axis."
+    },
+    {
+      "feature": "tibia",
+      "shape": 80,
+      "size": 80,
+      "position": 85,
+      "score": 81,
+      "note": "Dark-red shank attached at knee axis; foot pad end visible in BOTTOM/LEFT views."
+    },
+    {
+      "feature": "hip_abduction_joint",
+      "shape": 82,
+      "size": 80,
+      "position": 85,
+      "score": 82,
+      "note": "Revolute axis between gray bracket and orange abductor identifiable."
+    },
+    {
+      "feature": "hip_pitch_joint",
+      "shape": 85,
+      "size": 82,
+      "position": 88,
+      "score": 85,
+      "note": "Pitch motor seat between abductor and femur visible in TOP/ISO."
+    },
+    {
+      "feature": "knee_joint",
+      "shape": 80,
+      "size": 78,
+      "position": 85,
+      "score": 81,
+      "note": "Knee hinge visible between blue femur and red tibia in LEFT/RIGHT views, tibia clearly articulated."
+    }
+  ],
+  "per_view": [
+    {
+      "view": "FRONT",
+      "score": 85,
+      "note": "Shows abductor seat, femur with lightening holes, tibia hinge."
+    },
+    {
+      "view": "BACK",
+      "score": 83,
+      "note": "Mirror of front, confirms femur holes and tibia attachment."
+    },
+    {
+      "view": "TOP",
+      "score": 80,
+      "note": "Confirms hip_bracket, abductor, and pitch seat stacking along Z."
+    },
+    {
+      "view": "BOTTOM",
+      "score": 78,
+      "note": "Tibia foot pad end visible, shows shank cross-section."
+    },
+    {
+      "view": "LEFT",
+      "score": 86,
+      "note": "Clearly shows knee bend with tibia angled away from femur."
+    },
+    {
+      "view": "RIGHT",
+      "score": 86,
+      "note": "Knee revolute joint and motor seat ring clearly visible."
+    },
+    {
+      "view": "ISO",
+      "score": 88,
+      "note": "All 4 parts and 3 joints distinguishable in single view."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "P2",
+      "feature": "hip_bracket",
+      "view": "TOP/ISO",
+      "detail": "⌀3.5mm ×4 mounting hole pattern not clearly visible on anchor plate.",
+      "fix_size": "S",
+      "fix_action": "hip_bracket.step: add visible 4× ⌀3.5 hole pattern on body-side face"
+    },
+    {
+      "id": "I2",
+      "severity": "P2",
+      "feature": "hip_abductor",
+      "view": "ISO",
+      "detail": "Magnet seat ⌀6mm hole not clearly resolved on abductor root.",
+      "fix_size": "S",
+      "fix_action": "hip_abductor.step: ensure magnet_seat_root ⌀6 hole is modeled and visible"
+    },
+    {
+      "id": "I3",
+      "severity": "P2",
+      "feature": "tibia",
+      "view": "BOTTOM",
+      "detail": "Foot pad interface present but geometry is minimal — could be more distinct.",
+      "fix_size": "M",
+      "fix_action": "tibia.step: foot_pad_interface: add explicit pad face/boss"
+    }
+  ],
+  "placeholder_check": "The team has replaced the May-21 two-rectangle-and-cylinder placeholder with genuine 3-DOF leg geometry. All four declared parts are distinguishable by color and form: a gray hip_bracket with cylindrical abduction motor seat, an orange hip_abductor arm carrying the pitch motor seat boss, a blue femur with two clearly visible ⌀14 lightening holes along the X axis, and a dark-red tibia articulated at a knee hinge with a visible knee axis ring. The LEFT and RIGHT views show the tibia rotated relative to the femur, confirming a real revolute knee joint rather than a fused primitive. Motor seats and hinge rings are present at all three joints (abduction, pitch, knee), so this is recognizably a real leg prototype, not a placeholder."
+}
